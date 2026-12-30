@@ -1,3 +1,5 @@
+#include <SDL2/SDL_ttf.h>
+#include "i18n.h" // tr()
 #include "ra_auth.h"
 #include "ra_util.h"
 #include "http.h"
