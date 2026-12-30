@@ -663,6 +663,10 @@ int main(int argc, char *argv[])
             []() -> std::any { return CFG_getDefaultView(); },
             [](const std::any &value){ CFG_setDefaultView(std::any_cast<int>(value)); },
             []() { CFG_setDefaultView(CFG_DEFAULT_VIEW);}},
+            new MenuItem{ListItemType::Generic, "Language", "Language of the interface", {0, 1}, {"English", "Français"},
+            []() -> std::any { return CFG_getLanguage(); },
+            [](const std::any &value){ CFG_setLanguage(std::any_cast<int>(value)); },
+            []() { CFG_setLanguage(CFG_DEFAULT_LANGUAGE);}},
             new MenuItem{ListItemType::Generic, "Show 24h time format", "Show clock in the 24hrs time format", {false, true}, on_off, []() -> std::any
             { return CFG_getClock24H(); },
             [](const std::any &value)

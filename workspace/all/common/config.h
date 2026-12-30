@@ -128,6 +128,7 @@ typedef struct
 
     // UI
 	bool showClock;
+	int language; // 0 : anglais, 1 : français
 	bool clock24h;
 	bool showBatteryPercent;
 	bool showMenuAnimations;
@@ -218,6 +219,7 @@ typedef struct
 #define CFG_DEFAULT_PALETTE_NAME "" // empty == custom colors
 #define CFG_DEFAULT_THUMBRADIUS 20 // unscaled!
 #define CFG_DEFAULT_SHOWCLOCK false
+#define CFG_DEFAULT_LANGUAGE 0
 #define CFG_DEFAULT_CLOCK24H true
 #define CFG_DEFAULT_SHOWBATTERYPERCENT false
 #define CFG_DEFAULT_SHOWMENUANIMATIONS true
@@ -334,6 +336,8 @@ void CFG_setKeepAwakeWhenUSB(bool enable);
 // Show/hide clock in the status pill.
 bool CFG_getShowClock(void);
 void CFG_setShowClock(bool show);
+int CFG_getLanguage(void);
+void CFG_setLanguage(int language);
 // Sets the time format to 12/24hrs.
 bool CFG_getClock24H(void);
 void CFG_setClock24H(bool);

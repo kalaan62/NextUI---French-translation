@@ -1,4 +1,6 @@
 /* Fichier généré par tools_i18n/gen.py : ne pas modifier à la main */
+{"Language", "Langue"},
+{"Language of the interface", "Langue de l'interface"},
 {"Never", "Jamais"},
 {"Off", "Non"},
 {"On", "Oui"},

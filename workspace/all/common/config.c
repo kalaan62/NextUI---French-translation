@@ -50,6 +50,7 @@ void CFG_defaults(NextUISettings *cfg)
                           CFG_DEFAULT_COLOR7},
 
         .showClock = CFG_DEFAULT_SHOWCLOCK,
+        .language = CFG_DEFAULT_LANGUAGE,
         .clock24h = CFG_DEFAULT_CLOCK24H,
         .showBatteryPercent = CFG_DEFAULT_SHOWBATTERYPERCENT,
         .showMenuAnimations = CFG_DEFAULT_SHOWMENUANIMATIONS,
@@ -238,6 +239,11 @@ void CFG_init(FontLoad_callback_t cb, ColorSet_callback_t ccb)
             if (sscanf(line, "radius=%i", &temp_value) == 1)
             {
                 CFG_setThumbnailRadius(temp_value);
+                continue;
+            }
+            if (sscanf(line, "language=%i", &temp_value) == 1)
+            {
+                CFG_setLanguage(temp_value);
                 continue;
             }
             if (sscanf(line, "showclock=%i", &temp_value) == 1)
@@ -746,6 +752,17 @@ bool CFG_getKeepAwakeWhenUSB(void)
 void CFG_setKeepAwakeWhenUSB(bool enable)
 {
     settings.keepAwakeWhenUSB = enable;
+    CFG_sync();
+}
+
+int CFG_getLanguage(void)
+{
+    return settings.language;
+}
+
+void CFG_setLanguage(int language)
+{
+    settings.language = language == 1 ? 1 : 0;
     CFG_sync();
 }
 
@@ -1378,6 +1395,10 @@ void CFG_get(const char *key, char *value)
     {
         sprintf(value, "%i", CFG_getThumbnailRadius());
     }
+    else if (strcmp(key, "language") == 0)
+    {
+        sprintf(value, "%i", CFG_getLanguage());
+    }
     else if (strcmp(key, "showclock") == 0)
     {
         sprintf(value, "%i", CFG_getShowClock());
@@ -1634,6 +1655,7 @@ void CFG_sync(void)
     fprintf(file, "color6=0x%08X\n", settings.color6_255);
     fprintf(file, "color7=0x%08X\n", settings.color7_255);
     fprintf(file, "radius=%i\n", settings.thumbRadius);
+    fprintf(file, "language=%i\n", settings.language);
     fprintf(file, "showclock=%i\n", settings.showClock);
     fprintf(file, "clock24h=%i\n", settings.clock24h);
     fprintf(file, "batteryperc=%i\n", settings.showBatteryPercent);
@@ -1709,6 +1731,7 @@ void CFG_print(void)
     printf("\t\"color6\": \"0x%08X\",\n", settings.color6_255);
     printf("\t\"color7\": \"0x%08X\",\n", settings.color7_255);
     printf("\t\"radius\": %i,\n", settings.thumbRadius);
+    printf("\t\"language\": %i,\n", settings.language);
     printf("\t\"showclock\": %i,\n", settings.showClock);
     printf("\t\"clock24h\": %i,\n", settings.clock24h);
     printf("\t\"batteryperc\": %i,\n", settings.showBatteryPercent);

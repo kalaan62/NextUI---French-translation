@@ -1,5 +1,7 @@
 # Format : anglais | français, un couple par ligne ; \n = retour à la ligne
 T = r'''
+Language|Langue
+Language of the interface|Langue de l'interface
 Next|Next
 Never|Jamais
 Off|Non
