@@ -927,7 +927,7 @@ static void ra_show_game_summary(rc_client_t* client, const rc_client_game_t* ga
 	}
 	
 	char message[NOTIFICATION_MAX_MESSAGE];
-	snprintf(message, sizeof(message), "%s - %u/%u achievements",
+	snprintf(message, sizeof(message), tr("%s - %u/%u achievements"),
 	         game->title, display_unlocked, display_total);
 	Notification_push(NOTIFICATION_ACHIEVEMENT, message, NULL);
 }
@@ -1288,7 +1288,7 @@ static void ra_event_handler(const rc_client_event_t* event, rc_client_t* client
 			RA_LOG_DEBUG("Skipping hidden achievement notification\n");
 			break;
 		}
-		snprintf(message, sizeof(message), "Achievement Unlocked: %s",
+		snprintf(message, sizeof(message), tr("Achievement Unlocked: %s"),
 		         event->achievement->title);
 		// Get the unlocked badge icon (not locked)
 		badge_icon = RA_Badges_getNotificationSize(event->achievement->badge_name, false);
@@ -1371,7 +1371,7 @@ static void ra_event_handler(const rc_client_event_t* event, rc_client_t* client
 		break;
 		
 	case RC_CLIENT_EVENT_LEADERBOARD_STARTED:
-		snprintf(message, sizeof(message), "Leaderboard: %s",
+		snprintf(message, sizeof(message), tr("Leaderboard: %s"),
 		         event->leaderboard->title);
 		Notification_push(NOTIFICATION_ACHIEVEMENT, message, NULL);
 		RA_LOG_INFO("Leaderboard started: %s\n", event->leaderboard->title);
@@ -1382,7 +1382,7 @@ static void ra_event_handler(const rc_client_event_t* event, rc_client_t* client
 		break;
 		
 	case RC_CLIENT_EVENT_LEADERBOARD_SUBMITTED:
-		snprintf(message, sizeof(message), "Submitted %s to %s",
+		snprintf(message, sizeof(message), tr("Submitted %s to %s"),
 		         event->leaderboard->tracker_value, event->leaderboard->title);
 		Notification_push(NOTIFICATION_ACHIEVEMENT, message, NULL);
 		RA_LOG_INFO("Leaderboard submitted: %s - %s\n",
@@ -1402,7 +1402,7 @@ static void ra_event_handler(const rc_client_event_t* event, rc_client_t* client
 		RA_LOG_ERROR("Server error: %s\n",
 		       event->server_error ? event->server_error->error_message : "unknown");
 		// Show notification for server errors
-		snprintf(message, sizeof(message), "RA Server Error: %s",
+		snprintf(message, sizeof(message), tr("RA Server Error: %s"),
 		         event->server_error ? event->server_error->error_message : "unknown");
 		Notification_push(NOTIFICATION_ACHIEVEMENT, message, NULL);
 		break;
@@ -1619,7 +1619,7 @@ static int ra_sync_thread_func(void* data) {
 	// Show sync progress in top-left (same area as badge download notifications)
 	if (display_count > 0) {
 		char msg[NOTIFICATION_MAX_MESSAGE];
-		snprintf(msg, sizeof(msg), "Syncing %u offline achievement%s...",
+		snprintf(msg, sizeof(msg), tr("Syncing %u offline achievement%s..."),
 		         display_count, display_count == 1 ? "" : "s");
 		Notification_setProgressIndicatorPersistent(true);
 		Notification_showProgressIndicator(msg, "", NULL);
@@ -1678,13 +1678,13 @@ static int ra_sync_thread_func(void* data) {
 	{
 		char msg[NOTIFICATION_MAX_MESSAGE];
 		if (result.failed > 0) {
-			snprintf(msg, sizeof(msg), "Sync incomplete: %u synced, will retry later",
+			snprintf(msg, sizeof(msg), tr("Sync incomplete: %u synced, will retry later"),
 			         result.synced);
 		} else if (result.synced > 0) {
-			snprintf(msg, sizeof(msg), "Synced %u offline achievement%s",
+			snprintf(msg, sizeof(msg), tr("Synced %u offline achievement%s"),
 			         result.synced, result.synced == 1 ? "" : "s");
 		} else if (result.skipped > 0) {
-			snprintf(msg, sizeof(msg), "Sync: %u achievement%s skipped",
+			snprintf(msg, sizeof(msg), tr("Sync: %u achievement%s skipped"),
 			         result.skipped, result.skipped == 1 ? "" : "s");
 		}
 		if (result.synced > 0 || result.failed > 0 || result.skipped > 0) {

@@ -402,7 +402,7 @@ static int OptionAchievements_showDetail(MenuList* list, int i) {
 			if (ach->points == 1) {
 				snprintf(points_str, sizeof(points_str), "1 point");
 			} else {
-				snprintf(points_str, sizeof(points_str), "%u points", ach->points);
+				snprintf(points_str, sizeof(points_str), tr("%u points"), ach->points);
 			}
 			SDL_Surface* points_text = TTF_RenderUTF8_Blended(font.tiny, points_str, COLOR_LIGHT_TEXT);
 			SDL_BlitSurface(points_text, NULL, screen, &(SDL_Rect){
@@ -415,7 +415,7 @@ static int OptionAchievements_showDetail(MenuList* list, int i) {
 			if (ach->unlocked && ach->unlock_time > 0) {
 				struct tm* tm_info = localtime(&ach->unlock_time);
 				char time_buf[64];
-				strftime(time_buf, sizeof(time_buf), "Unlocked %B %d %Y, %I:%M%p", tm_info);
+				strftime(time_buf, sizeof(time_buf), tr("Unlocked %B %d %Y, %I:%M%p"), tm_info);
 				SDL_Surface* time_text = TTF_RenderUTF8_Blended(font.tiny, time_buf, COLOR_LIGHT_TEXT);
 				SDL_BlitSurface(time_text, NULL, screen, &(SDL_Rect){
 					center_x - time_text->w / 2, content_y
@@ -424,7 +424,7 @@ static int OptionAchievements_showDetail(MenuList* list, int i) {
 				SDL_FreeSurface(time_text);
 			} else if (ach->measured_progress[0]) {
 				char progress_buf[64];
-				snprintf(progress_buf, sizeof(progress_buf), "Progress: %s", ach->measured_progress);
+				snprintf(progress_buf, sizeof(progress_buf), tr("Progress: %s"), ach->measured_progress);
 				SDL_Surface* progress_text = TTF_RenderUTF8_Blended(font.tiny, progress_buf, COLOR_LIGHT_TEXT);
 				SDL_BlitSurface(progress_text, NULL, screen, &(SDL_Rect){
 					center_x - progress_text->w / 2, content_y
@@ -453,7 +453,7 @@ static int OptionAchievements_showDetail(MenuList* list, int i) {
 			// Unlock rate/rarity (smaller font, gray)
 			if (ach->rarity > 0) {
 				char rarity_buf[32];
-				snprintf(rarity_buf, sizeof(rarity_buf), "%.2f%% unlock rate", ach->rarity);
+				snprintf(rarity_buf, sizeof(rarity_buf), tr("%.2f%% unlock rate"), ach->rarity);
 				SDL_Surface* rarity_text = TTF_RenderUTF8_Blended(font.tiny, rarity_buf, COLOR_LIGHT_TEXT);
 				SDL_BlitSurface(rarity_text, NULL, screen, &(SDL_Rect){
 					center_x - rarity_text->w / 2, content_y
@@ -747,7 +747,7 @@ static int OptionAchievements_openMenu(MenuList* list, int i) {
 
 			// Status text at top, aligned with hardware pill (not part of centered content)
 			char status_text[64];
-			snprintf(status_text, sizeof(status_text), "%u/%u unlocked", unlocked, total);
+			snprintf(status_text, sizeof(status_text), tr("%u/%u unlocked"), unlocked, total);
 			SDL_Surface* status_surface = TTF_RenderUTF8_Blended(font.tiny, status_text, COLOR_WHITE);
 			SDL_BlitSurface(status_surface, NULL, screen, &(SDL_Rect){
 				(screen->w - status_surface->w) / 2,
@@ -996,7 +996,7 @@ void OptionAchievements_updateDesc(void) {
 		uint32_t unlocked, total;
 		RA_getAchievementSummary(&unlocked, &total);
 		if (total > 0) {
-			snprintf(ach_desc_buffer, sizeof(ach_desc_buffer), "%u / %u unlocked", unlocked, total);
+			snprintf(ach_desc_buffer, sizeof(ach_desc_buffer), tr("%u / %u unlocked"), unlocked, total);
 			options_menu.items[6].desc = ach_desc_buffer;
 			return;
 		}
@@ -1723,7 +1723,7 @@ void Menu_saveState(void) {
 	if (CFG_getNotifyManualSave()) {
 		char msg[NOTIFICATION_MAX_MESSAGE];
 		// User-facing slots are 1-8 (internal 0-7)
-		snprintf(msg, sizeof(msg), success ? "State Saved - Slot %d" : "Save Failed - Slot %d", menu.slot + 1);
+		snprintf(msg, sizeof(msg), success ? tr("State Saved - Slot %d") : tr("Save Failed - Slot %d"), menu.slot + 1);
 		Notification_push(NOTIFICATION_SAVE_STATE, msg, NULL);
 	}
 }
@@ -1754,7 +1754,7 @@ void Menu_loadState(void) {
 		if (CFG_getNotifyLoad()) {
 			char msg[NOTIFICATION_MAX_MESSAGE];
 			// User-facing slots are 1-8 (internal 0-7)
-			snprintf(msg, sizeof(msg), success ? "State Loaded - Slot %d" : "Load Failed - Slot %d", menu.slot + 1);
+			snprintf(msg, sizeof(msg), success ? tr("State Loaded - Slot %d") : tr("Load Failed - Slot %d"), menu.slot + 1);
 			Notification_push(NOTIFICATION_LOAD_STATE, msg, NULL);
 		}
 	}
@@ -1814,7 +1814,7 @@ void Menu_loop(void) {
 	char disc_name[16];
 	if (menu.total_discs) {
 		rom_disc = menu.disc;
-		sprintf(disc_name, "Disc %i", menu.disc+1);
+		sprintf(disc_name, tr("Disc %i"), menu.disc+1);
 	}
 		
 	int selected = 0; // resets every launch
@@ -1851,7 +1851,7 @@ void Menu_loop(void) {
 				menu.disc -= 1;
 				if (menu.disc<0) menu.disc += menu.total_discs;
 				dirty = 1;
-				sprintf(disc_name, "Disc %i", menu.disc+1);
+				sprintf(disc_name, tr("Disc %i"), menu.disc+1);
 			}
 			else if (selected==ITEM_SAVE || selected==ITEM_LOAD) {
 				menu.slot -= 1;
@@ -1864,7 +1864,7 @@ void Menu_loop(void) {
 				menu.disc += 1;
 				if (menu.disc==menu.total_discs) menu.disc -= menu.total_discs;
 				dirty = 1;
-				sprintf(disc_name, "Disc %i", menu.disc+1);
+				sprintf(disc_name, tr("Disc %i"), menu.disc+1);
 			}
 			else if (selected==ITEM_SAVE || selected==ITEM_LOAD) {
 				menu.slot += 1;

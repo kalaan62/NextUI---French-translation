@@ -965,7 +965,7 @@ static Array* getDiscs(char* path){
 				Entry* entry = Entry_new(disc_path, ENTRY_ROM);
 				free(entry->name);
 				char name[16];
-				sprintf(name, "Disc %i", disc);
+				sprintf(name, tr("Disc %i"), disc);
 				entry->name = strdup(name);
 				Array_push(entries, entry);
 			}

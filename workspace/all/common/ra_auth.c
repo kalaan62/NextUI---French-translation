@@ -95,7 +95,7 @@ static void ra_auth_http_callback(HTTP_Response* http_response, void* userdata) 
     } else if (http_response->http_status != 200) {
         response.result = RA_AUTH_ERROR_NETWORK;
         snprintf(response.error_message, sizeof(response.error_message),
-                 "HTTP error %d", http_response->http_status);
+                 tr("HTTP error %d"), http_response->http_status);
     } else if (!http_response->data || http_response->size == 0) {
         response.result = RA_AUTH_ERROR_PARSE;
         strncpy(response.error_message, "Empty response", 
@@ -197,7 +197,7 @@ RA_AuthResult RA_authenticateSync(const char* username, const char* password,
     if (http_response->http_status != 200) {
         response->result = RA_AUTH_ERROR_NETWORK;
         snprintf(response->error_message, sizeof(response->error_message),
-                 "HTTP error %d", http_response->http_status);
+                 tr("HTTP error %d"), http_response->http_status);
         HTTP_freeResponse(http_response);
         return response->result;
     }

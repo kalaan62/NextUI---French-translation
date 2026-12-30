@@ -1018,14 +1018,19 @@ FALLBACK_IMPLEMENTATION void PLAT_setEffectColor(int next_color) {}
 int GFX_truncateText(TTF_Font *font, const char *in_name, char *out_name, int max_width, int padding)
 {
 	int text_width;
-	strcpy(out_name, in_name);
+	strcpy(out_name, tr(in_name));
 	TTF_SizeUTF8(font, out_name, &text_width, NULL);
 	text_width += padding;
 
 	while (text_width > max_width)
 	{
 		int len = strlen(out_name);
-		strcpy(&out_name[len - 4], "...\0");
+		int cut = len - 4;
+		if (cut < 0)
+			break;
+		while (cut > 0 && ((unsigned char)out_name[cut] & 0xC0) == 0x80)
+			cut--; // ne pas couper un caractère accentué
+		strcpy(&out_name[cut], "...");
 		TTF_SizeUTF8(font, out_name, &text_width, NULL);
 		text_width += padding;
 	}
@@ -1130,7 +1135,7 @@ int GFX_blitWrappedText(TTF_Font *font, const char *text, int max_width, int max
 
 	int center_x = surface->w / 2;
 
-	char *text_copy = strdup(text);
+	char *text_copy = strdup(tr(text));
 	if (!text_copy)
 		return y;
 
@@ -2170,6 +2175,7 @@ void GFX_blitButton(char *hint, char *button, SDL_Surface *dst, SDL_Rect *dst_re
 }
 void GFX_blitMessage(TTF_Font *font, char *msg, SDL_Surface *dst, SDL_Rect *dst_rect)
 {
+	msg = (char *)tr(msg); // lecture seule
 	if (!dst_rect)
 		dst_rect = &(SDL_Rect){0, 0, dst->w, dst->h};
 
@@ -2580,6 +2586,7 @@ void GFX_blitBottomCurtain(SDL_Surface* dst)
 #define MAX_TEXT_LINES 16
 void GFX_sizeText(TTF_Font *font, const char *str, int leading, int *w, int *h)
 {
+	str = tr(str);
 	const char *lines[MAX_TEXT_LINES];
 	int count = 0;
 
@@ -2626,6 +2633,7 @@ void GFX_blitText(TTF_Font *font, const char *str, int leading, SDL_Color color,
 	if (dst_rect == NULL)
 		dst_rect = &(SDL_Rect){0, 0, dst->w, dst->h};
 
+	str = tr(str);
 	const char *lines[MAX_TEXT_LINES];
 	int count = 0;
 

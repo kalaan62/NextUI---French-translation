@@ -49,4 +49,6 @@
 
 #endif
 
+#include "i18n.h"
+
 #endif

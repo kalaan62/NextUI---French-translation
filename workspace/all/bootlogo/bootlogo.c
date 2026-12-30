@@ -252,7 +252,7 @@ int main(int argc, char *argv[])
             else {
                 // surface the reason on-screen so it can be diagnosed without pulling logs
                 char msg[MAX_PATH + 32];
-                snprintf(msg, sizeof(msg), "No presets found in\n%s", basepath);
+                snprintf(msg, sizeof(msg), tr("No presets found in\n%s"), basepath);
                 GFX_blitMessage(font.small, msg, screen, NULL);
             }
 

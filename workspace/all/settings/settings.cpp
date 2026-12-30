@@ -932,12 +932,12 @@ int main(int argc, char *argv[])
                 if (result == RA_AUTH_SUCCESS) {
                     CFG_setRAToken(response.token);
                     CFG_setRAAuthenticated(true);
-                    std::string desc = "Authenticated as " + std::string(response.display_name);
+                    std::string desc = std::string(tr("Authenticated as ")) + std::string(response.display_name);
                     item.setDesc(desc);
                 } else {
                     CFG_setRAToken("");
                     CFG_setRAAuthenticated(false);
-                    std::string desc = "Error: " + std::string(response.error_message);
+                    std::string desc = std::string(tr("Error: ")) + std::string(response.error_message);
                     item.setDesc(desc);
                 }
                 return NoOp;
@@ -980,7 +980,7 @@ int main(int argc, char *argv[])
                 RA_Sync_hasPendingUnlocks(&count);
                 if (count > 0) {
                     char buf[64];
-                    snprintf(buf, sizeof(buf), "%u pending \u2014 send to RA server", count);
+                    snprintf(buf, sizeof(buf), tr("%u pending \u2014 send to RA server"), count);
                     return std::string(buf);
                 }
                 return std::string("No pending unlocks");
@@ -1001,7 +1001,7 @@ int main(int argc, char *argv[])
 
                 // Show initial overlay with cancel hint
                 char msg[128];
-                snprintf(msg, sizeof(msg), "Syncing %u achievement%s...\n\n(0/%u)",
+                snprintf(msg, sizeof(msg), tr("Syncing %u achievement%s...\n\n(0/%u)"),
                          pending, pending == 1 ? "" : "s", pending);
                 MenuList::showOverlay(msg, OverlayDismissMode::None);
 
@@ -1029,7 +1029,7 @@ int main(int argc, char *argv[])
                         [](uint32_t current, uint32_t total, bool success, void* userdata) {
                             auto* ctx = static_cast<ProgressCtx*>(userdata);
                             char buf[128];
-                            snprintf(buf, sizeof(buf), "Syncing achievements...\n\n(%u/%u)",
+                            snprintf(buf, sizeof(buf), tr("Syncing achievements...\n\n(%u/%u)"),
                                      current, ctx->total);
                             {
                                 std::lock_guard<std::mutex> lock(*ctx->mutex);
@@ -1072,15 +1072,15 @@ int main(int argc, char *argv[])
                 if (SDL_AtomicGet(&cancel) && sync_result.synced == 0) {
                     item.setDesc("Sync cancelled");
                 } else if (SDL_AtomicGet(&cancel) && sync_result.synced > 0) {
-                    snprintf(msg, sizeof(msg), "Cancelled: %u of %u synced",
+                    snprintf(msg, sizeof(msg), tr("Cancelled: %u of %u synced"),
                              sync_result.synced, sync_result.total);
                     item.setDesc(msg);
                 } else if (sync_result.failed > 0) {
-                    snprintf(msg, sizeof(msg), "Incomplete: %u synced, retry later",
+                    snprintf(msg, sizeof(msg), tr("Incomplete: %u synced, retry later"),
                              sync_result.synced);
                     item.setDesc(msg);
                 } else if (sync_result.synced > 0) {
-                    snprintf(msg, sizeof(msg), "Synced %u achievement%s",
+                    snprintf(msg, sizeof(msg), tr("Synced %u achievement%s"),
                              sync_result.synced, sync_result.synced == 1 ? "" : "s");
                     item.setDesc(msg);
                 } else {

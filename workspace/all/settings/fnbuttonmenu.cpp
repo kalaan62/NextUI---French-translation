@@ -147,7 +147,7 @@ MenuList* buildFnButtonMenu()
         // (card swapped, pak renamed, ...).
         if (!found) {
             values.push_back(current);
-            labels.push_back(current.substr(current.find(':') + 1) + " (missing)");
+            labels.push_back(current.substr(current.find(':') + 1) + std::string(tr(" (missing)")));
         }
 
         // Submenu: a plain list; selecting a row applies it and closes.
@@ -160,9 +160,9 @@ MenuList* buildFnButtonMenu()
                     return Exit;
                 }});
         }
-        auto *submenu = new MenuList(MenuItemType::Fixed, button + " button", std::move(subItems));
+        auto *submenu = new MenuList(MenuItemType::Fixed, button + std::string(tr(" button")), std::move(subItems));
 
-        items.push_back(new FnMenuItem{ListItemType::Generic, button + " button",
+        items.push_back(new FnMenuItem{ListItemType::Generic, button + std::string(tr(" button")),
             "The pak to launch when this button is pressed in the main menu.",
             values, labels,
             [i]() -> std::any { return std::string(CFG_getFnAction(i)); },
