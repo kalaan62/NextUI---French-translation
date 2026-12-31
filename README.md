@@ -24,6 +24,12 @@ Ce fork ajoute le **français** comme langue au choix dans NextUI.
 
 Merci de signaler les erreurs de traduction [ici](https://github.com/kalaan62/NextUI---French-translation), et non sur le projet d'origine. Ce fork est non commercial ; voir `LICENSE` et `NOTICE`.
 
+
+### Credits / Crédits
+🇬🇧 The French translation and language setting were developed almost entirely by Claude (Anthropic's AI), then built, tested and published by [@kalaan62](https://github.com/kalaan62).
+
+🇫🇷 La traduction française et le réglage de langue ont été développés presque entièrement par Claude (l'IA d'Anthropic), puis compilés, testés et publiés par [@kalaan62](https://github.com/kalaan62).
+
 ---
 
 *Original README below / README d'origine ci-dessous*
