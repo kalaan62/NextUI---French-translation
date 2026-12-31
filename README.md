@@ -1,3 +1,34 @@
+# NextUI – RG34XX - French translation / Traduction française
+
+> **Unofficial fork / Fork non officiel** of / de [LoveRetro/NextUI](https://github.com/LoveRetro/NextUI)
+
+## 🇬🇧 English
+
+This fork adds **French** as a selectable language in NextUI.
+
+- **Download:** see the [Releases](https://github.com/kalaan62/NextUI---French-translation/releases) page.
+- **Enable French:** open **Tools → Settings → System → Language** and select **Français**.
+- **Tested on:** Anbernic RG34XX only.
+- **Warning:** do not use the built-in Updater, as it would reinstall the official version without French.
+
+Please report translation errors [here](https://github.com/kalaan62/NextUI---French-translation), not on the original project. This fork is non-commercial; see `LICENSE` and `NOTICE`.
+
+## 🇫🇷 Français
+
+Ce fork ajoute le **français** comme langue au choix dans NextUI.
+
+- **Téléchargement :** voir la page [Releases](https://github.com/kalaan62/NextUI---French-translation/releases).
+- **Activer le français :** ouvrez **Tools → Settings → System → Language** et choisissez **Français**.
+- **Testé sur :** Anbernic RG34XX uniquement.
+- **Attention :** n'utilisez pas l'Updater intégré, qui réinstallerait la version officielle sans le français.
+
+Merci de signaler les erreurs de traduction [ici](https://github.com/kalaan62/NextUI---French-translation), et non sur le projet d'origine. Ce fork est non commercial ; voir `LICENSE` et `NOTICE`.
+
+---
+
+*Original README below / README d'origine ci-dessous*
+
+
 <div align="center">
 
   <img width=128px src="github/logo_outline.png">
